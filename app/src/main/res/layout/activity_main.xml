@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela 1: Feira de Invenções -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizFeira"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    tools:context=".MainActivity">
+
+    <!-- ===== Cabeçalho ===== -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:contentDescription="@string/cd_logo"
+        android:src="@drawable/ic_logo_feira"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtTituloFeira"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="@string/titulo_feira"
+        android:textColor="@color/tinta"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/imgLogo"
+        app:layout_constraintTop_toTopOf="@id/imgLogo" />
+
+    <TextView
+        android:id="@+id/txtSloganFeira"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/slogan_feira"
+        android:textColor="@color/tinta_suave"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/txtTituloFeira"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloFeira" />
+
+    <TextView
+        android:id="@+id/txtContador"
+        style="@style/Texto.Selo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo"
+        tools:text="5 protótipos em exposição" />
+
+    <!-- Aparece quando a Câmara de Testes devolve um resultado (onNewIntent) -->
+    <TextView
+        android:id="@+id/txtUltimoTeste"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_banner"
+        android:drawablePadding="8dp"
+        android:padding="10dp"
+        android:textColor="@color/tinta"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:drawableStartCompat="@android:drawable/ic_menu_info_details"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtContador"
+        tools:text="Último teste: Torradeira Temporal – Aprovada"
+        tools:visibility="visible" />
+
+    <!-- ===== Formulário ===== -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilNomeInvencao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:hint="@string/hint_nome_invencao"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtUltimoTeste">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtNomeInvencao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textCapWords"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilInventor"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:hint="@string/hint_inventor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tilNomeInvencao">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edtInventor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Spinner de categoria + botão Cadastrar na mesma linha -->
+    <Spinner
+        android:id="@+id/spinnerCategoria"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_spinner"
+        android:contentDescription="@string/rotulo_categoria"
+        android:spinnerMode="dropdown"
+        app:layout_constraintEnd_toStartOf="@id/btnCadastrar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tilInventor" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCadastrar"
+        style="@style/Widget.Oficina.Botao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="48dp"
+        android:text="@string/btn_cadastrar"
+        app:icon="@android:drawable/ic_input_add"
+        app:layout_constraintBottom_toBottomOf="@id/spinnerCategoria"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/spinnerCategoria" />
+
+    <TextView
+        android:id="@+id/txtErroCategoria"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="2dp"
+        android:text="@string/erro_categoria"
+        android:textColor="@color/resultado_reprovada"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/spinnerCategoria" />
+
+    <!-- ===== Lista ===== -->
+    <TextView
+        android:id="@+id/txtTituloLista"
+        style="@style/Texto.Secao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/titulo_lista"
+        app:layout_constraintBottom_toBottomOf="@id/btnAlternarLayout"
+        app:layout_constraintEnd_toStartOf="@id/btnAlternarLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnAlternarLayout" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAlternarLayout"
+        style="@style/Widget.Oficina.BotaoContorno"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:contentDescription="@string/cd_alternar_layout"
+        android:text="@string/btn_ver_grade"
+        app:icon="@android:drawable/ic_dialog_dialer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtErroCategoria" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerInvencoes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnAlternarLayout"
+        tools:listitem="@layout/item_invencao_lista" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

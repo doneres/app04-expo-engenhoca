@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela 3: Câmara de Testes -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizTeste"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:context=".TesteActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/conteudoTeste"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/txtTituloCamara"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/titulo_camara"
+            android:textColor="@color/tinta"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtOrientacaoCamara"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/orientacao_camara"
+            android:textColor="@color/tinta_suave"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtTituloCamara" />
+
+        <!-- Invenção em teste -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cartaoInvencaoTeste"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_cartao"
+            android:padding="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtOrientacaoCamara">
+
+            <ImageView
+                android:id="@+id/imgInvencaoTeste"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="@null"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/img_torradeira" />
+
+            <TextView
+                android:id="@+id/txtNomeTeste"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:textColor="@color/tinta"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@id/txtCategoriaTeste"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/imgInvencaoTeste"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:text="Torradeira Temporal" />
+
+            <TextView
+                android:id="@+id/txtCategoriaTeste"
+                style="@style/Texto.Selo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/txtNomeTeste"
+                app:layout_constraintTop_toBottomOf="@id/txtNomeTeste"
+                tools:text="Tempo e espaço" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Resultado -->
+        <TextView
+            android:id="@+id/txtRotuloResultado"
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/rotulo_resultado"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cartaoInvencaoTeste" />
+
+        <RadioGroup
+            android:id="@+id/radioResultado"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtRotuloResultado">
+
+            <RadioButton
+                android:id="@+id/rbAprovada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/resultado_aprovada" />
+
+            <RadioButton
+                android:id="@+id/rbAjustes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/resultado_ajustes" />
+
+            <RadioButton
+                android:id="@+id/rbReprovada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/resultado_reprovada" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/txtErroResultado"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/erro_resultado"
+            android:textColor="@color/resultado_reprovada"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/radioResultado" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilObservacao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:hint="@string/hint_observacao"
+            app:counterEnabled="true"
+            app:helperText="@string/ajuda_observacao"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtErroResultado">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtObservacao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top|start"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirmarTeste"
+            style="@style/Widget.Oficina.Botao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/btn_confirmar"
+            app:icon="@drawable/ic_confirmar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilObservacao" />
+
+        <!-- Selo do resultado: começa invisível e entra com ViewPropertyAnimator -->
+        <LinearLayout
+            android:id="@+id/layoutSelo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:alpha="0"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:scaleX="0.3"
+            android:scaleY="0.3"
+            android:visibility="invisible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnConfirmarTeste">
+
+            <ImageView
+                android:id="@+id/imgSelo"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:contentDescription="@string/cd_selo_aprovada"
+                android:src="@drawable/ic_selo_aprovada" />
+
+            <TextView
+                android:id="@+id/txtSelo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="Aprovada" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReverFicha"
+            style="@style/Widget.Oficina.BotaoContorno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="6dp"
+            android:text="@string/btn_rever_ficha"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnEncerrar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutSelo"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEncerrar"
+            style="@style/Widget.Oficina.Botao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/btn_encerrar"
+            app:backgroundTint="@color/petroleo"
+            app:layout_constraintBottom_toBottomOf="@id/btnReverFicha"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnReverFicha"
+            app:layout_constraintTop_toTopOf="@id/btnReverFicha" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

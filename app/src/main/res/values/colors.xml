@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta "Oficina de Latão": papel creme, cobre e azul-petróleo -->
+    <color name="fundo">#FFF7EA</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="borda">#EAD9BC</color>
+    <color name="tinta">#263238</color>
+    <color name="tinta_suave">#6B7378</color>
+    <color name="cobre">#D2691E</color>
+    <color name="cobre_claro">#FBE3CF</color>
+    <color name="petroleo">#1E5F74</color>
+    <color name="petroleo_claro">#DCEEF2</color>
+    <color name="branco">#FFFFFF</color>
+
+    <!-- Resultados do teste -->
+    <color name="resultado_aprovada">#2E9E5B</color>
+    <color name="resultado_ajustes">#E39B26</color>
+    <color name="resultado_reprovada">#D64545</color>
+</resources>

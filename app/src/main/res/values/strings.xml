@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Expo Engenhoca</string>
+
+    <!-- ===== Tela 1: Feira ===== -->
+    <string name="cd_logo">Logotipo da Expo Engenhoca: uma lâmpada com uma engrenagem</string>
+    <string name="titulo_feira">Expo Engenhoca</string>
+    <string name="slogan_feira">A feira das invenções que não deveriam funcionar</string>
+    <plurals name="contador_prototipos">
+        <item quantity="one">%1$d protótipo em exposição</item>
+        <item quantity="other">%1$d protótipos em exposição</item>
+    </plurals>
+    <string name="ultimo_teste">Último teste: %1$s – %2$s</string>
+    <string name="hint_nome_invencao">Nome da invenção</string>
+    <string name="hint_inventor">Nome do inventor</string>
+    <string name="rotulo_categoria">Categoria</string>
+    <string name="btn_cadastrar">Cadastrar</string>
+    <string name="titulo_lista">Protótipos na bancada</string>
+    <string name="btn_ver_grade">Grade</string>
+    <string name="btn_ver_lista">Lista</string>
+    <string name="cd_alternar_layout">Alternar entre lista e grade</string>
+
+    <string-array name="categorias">
+        <item>Selecione uma categoria</item>
+        <item>Casa maluca</item>
+        <item>Transporte improvável</item>
+        <item>Cozinha experimental</item>
+        <item>Tempo e espaço</item>
+        <item>Diversão mecânica</item>
+    </string-array>
+
+    <string name="erro_nome_curto">O nome precisa ter pelo menos 3 caracteres.</string>
+    <string name="erro_inventor_curto">O inventor precisa ter pelo menos 3 caracteres.</string>
+    <string name="erro_categoria">Selecione uma categoria.</string>
+    <string name="msg_cadastrada">%1$s entrou na feira!</string>
+    <string name="msg_removida">%1$s saiu da feira.</string>
+    <string name="descricao_padrao">Protótipo trazido à feira por %1$s. A equipe técnica ainda está tentando entender como ele funciona, e se funciona.</string>
+
+    <string name="dialogo_remover_titulo">Remover invenção?</string>
+    <string name="dialogo_remover_msg">%1$s será retirada da bancada. Essa ação não pode ser desfeita.</string>
+    <string name="dialogo_remover_sim">Remover</string>
+    <string name="dialogo_remover_nao">Cancelar</string>
+
+    <!-- Invenções iniciais -->
+    <string name="inv1_nome">Guarda-chuva Antigravidade</string>
+    <string name="inv1_inventor">Profa. Nimbus Leve</string>
+    <string name="inv1_descricao">Em vez de proteger da chuva, faz a chuva cair para cima. Útil em dias de tempestade, péssimo para quem mora no andar de cima.</string>
+    <string name="inv2_nome">Torradeira Temporal</string>
+    <string name="inv2_inventor">Dr. Kronos Migalha</string>
+    <string name="inv2_descricao">Torra o pão de amanhã para você comer hoje. O protótipo atual às vezes devolve o pão de ontem, ainda queimado.</string>
+    <string name="inv3_nome">Meia Localizadora de Pares</string>
+    <string name="inv3_inventor">Eng. Dona Lã Silva</string>
+    <string name="inv3_descricao">Emite um bipe suave quando está longe da sua meia-irmã. O radar funciona, mas ninguém sabe para onde vão as meias perdidas.</string>
+    <string name="inv4_nome">Liquidificador de Ideias</string>
+    <string name="inv4_inventor">Sr. Bate Tudo</string>
+    <string name="inv4_descricao">Coloque duas ideias ruins, aperte o botão e receba uma ideia mediana. O suco tem gosto de reunião de segunda-feira.</string>
+    <string name="inv5_nome">Patins de Escada</string>
+    <string name="inv5_inventor">Tia Degrau Rolamento</string>
+    <string name="inv5_descricao">Patins com rodas em formato de degrau para subir escadas deslizando. Descer ainda é por conta e risco de quem usa.</string>
+
+    <!-- ===== Tela 2: Ficha ===== -->
+    <string name="rotulo_ficha">Ficha técnica</string>
+    <string name="inventor_ficha">Inventor(a): %1$s</string>
+    <string name="rotulo_descricao">Descrição do protótipo</string>
+    <string name="btn_voltar_feira">Voltar à feira</string>
+    <string name="btn_testar">Testar protótipo</string>
+    <string name="erro_dados_invalidos">Não foi possível abrir: dados da invenção inválidos.</string>
+
+    <!-- ===== Tela 3: Câmara de Testes ===== -->
+    <string name="titulo_camara">Câmara de Testes</string>
+    <string name="orientacao_camara">Ligue o protótipo, observe com segurança e registre o resultado.</string>
+    <string name="rotulo_resultado">Resultado do teste</string>
+    <string name="resultado_aprovada">Aprovada</string>
+    <string name="resultado_ajustes">Precisa de ajustes</string>
+    <string name="resultado_reprovada">Reprovada</string>
+    <string name="hint_observacao">Observações do teste</string>
+    <string name="ajuda_observacao">Mínimo de 10 caracteres</string>
+    <string name="btn_confirmar">Confirmar teste</string>
+    <string name="btn_rever_ficha">Rever ficha</string>
+    <string name="btn_encerrar">Encerrar avaliação</string>
+    <string name="erro_resultado">Escolha um resultado para o teste.</string>
+    <string name="erro_observacao">Escreva pelo menos %1$d caracteres de observação.</string>
+    <string name="erro_encerrar_sem_teste">Confirme o teste antes de encerrar a avaliação.</string>
+    <string name="cd_selo_aprovada">Selo verde de invenção aprovada</string>
+    <string name="cd_selo_ajustes">Selo laranja de invenção que precisa de ajustes</string>
+    <string name="cd_selo_reprovada">Selo vermelho de invenção reprovada</string>
+
+    <!-- Imagens das invenções -->
+    <string name="cd_invencao">Ilustração da invenção %1$s</string>
+</resources>
